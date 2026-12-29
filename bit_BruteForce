@@ -1,0 +1,27 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll=long long;
+//N 個の正の整数 A_1, …, A_N と整数 S（S ≥ 1）が与えられる。
+//いくつか（0個でもよい）を選んだとき、選んだ数の和がちょうど S になる選び方は何通りあるか。（N ≤ 20）
+int main(void){
+  ll n,s;
+  cin>>n>>s;
+  vector<ll> a(n);
+  for(ll i=0;i<n;i++){
+    cin>>a[i];
+  }
+  ll cnt=0;
+  for(ll i=0;i<(1LL<<n);i++){ //[0,2^n)=00...0 ~ 11...1
+    ll sum=0;
+    for(ll j=0;j<n;j++){
+      if((i>>j) & 1){
+        sum+=a[j];
+      }
+    }
+    if(sum==s){
+      cnt++;
+    }
+  }
+  cout<<cnt<<endl;
+  return 0;
+}
